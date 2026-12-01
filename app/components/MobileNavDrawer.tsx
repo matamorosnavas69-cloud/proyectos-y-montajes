@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BrandLogo from "@/app/components/brand/BrandLogo";
+import SocialLinks from "@/app/components/SocialLinks";
 
 interface MobileNavDrawerProps {
   isOpen: boolean;
@@ -243,6 +244,7 @@ export default function MobileNavDrawer({
 
         {/* Drawer Footer */}
         <div className="p-16 border-t border-brand-green/20 bg-brand-dark/95 space-y-12">
+          <SocialLinks size={18} className="justify-center" />
           <div className="flex items-center justify-between text-[11px] text-gray-400">
             <span>Experiencia Comprobada</span>
             <span className="text-brand-gold font-bold">20+ Años</span>

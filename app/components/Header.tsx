@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BrandLogo from "@/app/components/brand/BrandLogo";
 import MobileNavDrawer from "@/app/components/MobileNavDrawer";
+import SocialLinks from "@/app/components/SocialLinks";
 
 export default function Header() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -106,6 +107,8 @@ export default function Header() {
 
           {/* Actions: CTA & Mobile Hamburger Trigger */}
           <div className="flex items-center gap-8 sm:gap-12 shrink-0">
+            <SocialLinks size={14} className="hidden xl:flex" />
+
             {/* Quotation CTA */}
             <Link
               href="/#simulador"

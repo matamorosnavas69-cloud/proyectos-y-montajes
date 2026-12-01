@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { SOCIAL_LINKS, WHATSAPP_NUMBER } from "@/lib/social";
 
 export default function JsonLd() {
   const localBusinessData = {
@@ -8,7 +9,7 @@ export default function JsonLd() {
     "image": "https://images.unsplash.com/photo-1622225369204-a12efee3364c?q=80&w=2070&auto=format&fit=crop",
     "@id": "https://www.proyectosymontajes.com",
     "url": "https://www.proyectosymontajes.com",
-    "telephone": "+573001234567",
+    "telephone": `+${WHATSAPP_NUMBER}`,
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Zona Industrial",
@@ -34,10 +35,7 @@ export default function JsonLd() {
       "opens": "08:00",
       "closes": "18:00"
     },
-    "sameAs": [
-      "https://www.facebook.com/proyectosymontajes",
-      "https://www.instagram.com/proyectosymontajes"
-    ]
+    "sameAs": SOCIAL_LINKS.map((s) => s.href)
   };
 
   return (

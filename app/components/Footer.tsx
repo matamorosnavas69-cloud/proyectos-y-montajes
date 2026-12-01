@@ -1,5 +1,7 @@
 import Link from "next/link";
 import BrandLogo from "@/app/components/brand/BrandLogo";
+import SocialLinks from "@/app/components/SocialLinks";
+import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/social";
 
 export default function Footer() {
   return (
@@ -80,6 +82,15 @@ export default function Footer() {
             <li className="flex items-start gap-8">
               <span className="text-brand-gold font-bold">Cobertura:</span>
               <span>Proyectos a nivel nacional</span>
+            </li>
+            <li className="flex items-start gap-8">
+              <span className="text-brand-gold font-bold">WhatsApp:</span>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                {WHATSAPP_DISPLAY}
+              </a>
+            </li>
+            <li className="pt-4">
+              <SocialLinks />
             </li>
             <li className="pt-8">
               <Link
