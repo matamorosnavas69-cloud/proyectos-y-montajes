@@ -1,4 +1,5 @@
 import Hero from "@/app/components/Hero";
+import InstagramFeed from "@/app/components/InstagramFeed";
 import SocialProof from "@/app/components/SocialProof";
 import Services from "@/app/components/Services";
 import FeaturedProjects from "@/app/components/FeaturedProjects";
@@ -11,6 +12,7 @@ export default async function Home() {
   return (
     <div className="flex flex-col w-full">
       <Hero />
+      <InstagramFeed />
       <SocialProof />
       <Services />
       <FeaturedProjects />

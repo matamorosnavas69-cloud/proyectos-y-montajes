@@ -11,4 +11,12 @@ export const SOCIAL_LINKS = [
   { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@proyectosymontajes" },
 ] as const;
 
+// Publicaciones de Instagram que se incrustan en la portada (URLs de /p/ o /reel/). Edita esta lista para cambiarlas.
+export const INSTAGRAM_POSTS = [
+  "https://www.instagram.com/p/DUBDwFjjZem/",
+  // "https://www.instagram.com/p/DQMegl3kYez/", // Instagram dice que esta publicación no está disponible (enlace dañado o eliminada)
+  "https://www.instagram.com/p/DOsLnIyjd9N/",
+  "https://www.instagram.com/p/DFJ66GONC_k/",
+];
+
 export type SocialId = (typeof SOCIAL_LINKS)[number]["id"];

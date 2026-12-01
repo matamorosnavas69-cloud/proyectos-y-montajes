@@ -26,11 +26,15 @@ type LandingHeroCarouselProps = {
 };
 
 function animatedValue(value: string, progress: number) {
-  const match = value.match(/^(\d+(?:[.,]\d+)?)(.*)$/);
+  // "1.000+" usa el punto como separador de miles (es-CO), no como decimal.
+  const match = value.match(/^(\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)(.*)$/);
   if (!match) return value;
-  const target = Number(match[1].replace(",", "."));
+  const thousands = /^\d{1,3}(?:\.\d{3})+$/.test(match[1]);
+  const target = thousands ? Number(match[1].replace(/\./g, "")) : Number(match[1].replace(",", "."));
   const current = target * progress;
-  const display = Number.isInteger(target) ? Math.round(current).toString() : current.toFixed(1);
+  const display = thousands
+    ? Math.round(current).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+    : Number.isInteger(target) ? Math.round(current).toString() : current.toFixed(1);
   return `${display}${match[2]}`;
 }
 
