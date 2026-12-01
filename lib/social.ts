@@ -19,4 +19,11 @@ export const INSTAGRAM_POSTS = [
   "https://www.instagram.com/p/DFJ66GONC_k/",
 ];
 
+// Reels/videos de Facebook que se incrustan junto a Instagram. Edita esta lista para cambiarlos.
+export const FACEBOOK_REELS = [
+  "https://www.facebook.com/reel/1384826523470226",
+  "https://www.facebook.com/reel/2210352699375799",
+  "https://www.facebook.com/reel/1420119902644310",
+];
+
 export type SocialId = (typeof SOCIAL_LINKS)[number]["id"];
