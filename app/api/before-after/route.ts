@@ -32,7 +32,7 @@ export const FALLBACK_BEFORE_AFTER_PROJECTS: PublicBeforeAfterProject[] = [
   },
   {
     id: 'parque-infantil-01',
-    title: 'Parque Infantil Integral con Piso EPDM',
+    title: 'Parque Infantil Llamativo y de Calidad',
     location: 'Bucaramanga, Santander',
     category: 'Parques',
     categoryColor: 'bg-brand-gold',

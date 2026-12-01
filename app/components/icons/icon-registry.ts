@@ -155,7 +155,7 @@ export const BRAND_ASSET_REGISTRY: Record<string, BrandAssetDefinition> = {
       webp: "/brand/illustrations/playground-safety-floor.webp",
       masterPng: "/brand/illustrations/playground-safety-floor.png",
     },
-    altText: "Estructura multicapa del piso de seguridad de caucho EPDM",
+    altText: "Estructura multicapa del piso de seguridad con shockpad",
   },
   "outdoor-fitness-gym": {
     id: "outdoor-fitness-gym",

@@ -111,7 +111,7 @@ export default function FeaturedProjects() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 bg-white rounded-2xl border border-gray-100 p-8 shadow-flat">
           {[
             { value: '20+', label: 'Años de Experiencia', icon: '🏗️' },
-            { value: '500+', label: 'Proyectos Entregados', icon: '✅' },
+            { value: '1.000+', label: 'Proyectos Entregados', icon: '✅' },
             { value: '98%', label: 'Satisfacción de Clientes', icon: '⭐' },
             { value: '12', label: 'Departamentos Cubiertos', icon: '🇨🇴' },
           ].map((stat) => (

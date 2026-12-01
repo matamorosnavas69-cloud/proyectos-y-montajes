@@ -54,7 +54,7 @@ export default function NosotrosPage() {
                 <div className="text-sm font-bold text-gray-500 uppercase tracking-wide">Años de Exp.</div>
               </div>
               <div className="border-l-4 border-brand-gold pl-4">
-                <div className="text-3xl font-black text-brand-dark">200+</div>
+                <div className="text-3xl font-black text-brand-dark">1.000+</div>
                 <div className="text-sm font-bold text-gray-500 uppercase tracking-wide">Proyectos Entregados</div>
               </div>
             </div>
@@ -63,7 +63,7 @@ export default function NosotrosPage() {
           <div className="relative">
             <img src="/images/futbol/3ACAD10F-DF5C-4A03-988E-72406A244748.JPG" alt="CCGrass FIFA Quality — Proveedor certificado" className="rounded-2xl shadow-2xl z-10 relative" />
             <div className="absolute -bottom-8 -left-8 bg-brand-gold p-8 rounded-xl shadow-xl z-20 hidden md:block max-w-xs">
-              <p className="font-bold text-brand-dark italic">"Nuestra garantía no es un papel, es la calidad de los materiales europeos con los que construimos."</p>
+              <p className="font-bold text-brand-dark italic">"Nuestra garantía no es un papel, es la calidad de los materiales importados con los que construimos."</p>
             </div>
           </div>
         </div>

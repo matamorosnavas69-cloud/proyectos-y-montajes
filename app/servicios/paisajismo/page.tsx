@@ -41,10 +41,10 @@ const PAISAJISMO_HERO_SLIDES: HeroSlide[] = [
   },
   {
     src: "/images/drive organice/piscina/IMG_3672.JPG",
-    alt: "Entorno de piscina con drenaje técnico perimetral de secado rápido",
-    title: "Acabado de Piscina con Drenaje Rápido",
+    alt: "Entorno de piscina con grama sintética de secado rápido",
+    title: "Acabado de Piscina",
     location: "Vivienda Unifamiliar",
-    tag: "Drenaje Perimetral",
+    tag: "Zona Húmeda",
   },
 ];
 
@@ -95,7 +95,7 @@ export default async function PaisajismoPage() {
         badge="Arquitectura Biofílica y Paisajismo"
         title="Diseño de Paisajismo y"
         titleAccent="Terrazas Residenciales"
-        description="Transformamos áreas exteriores en oasis de confort permanente. Grama sintética decorativa premium, jardines verticales y sistemas de drenaje que eliminan el mantenimiento."
+        description="Transformamos áreas exteriores en oasis de confort permanente. Grama sintética decorativa premium y jardines verticales que eliminan el mantenimiento."
         stats={PAISAJISMO_STATS}
         slides={heroSlides}
       />

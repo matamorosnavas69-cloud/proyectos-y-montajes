@@ -31,7 +31,7 @@ const FLAGSHIPS: FlagshipProject[] = [
     stats: [
       { value: '8', label: 'Pistas' },
       { value: '4,800', label: 'm² Totales' },
-      { value: 'WPT', label: 'Estándar' },
+      { value: 'FEP', label: 'Homologada' },
     ],
     description:
       'Complejo de 8 pistas de pádel con estándar World Padel Tour, iluminación LED de competición, clubhouse, zona CrossFit y arquitectura bioclimática de vanguardia.',
@@ -251,8 +251,8 @@ export default function AuthorityShowcase() {
               </svg>
             </div>
             <div className="text-left">
-              <div className="text-white font-bold text-lg">Materiales Europeos</div>
-              <div className="text-gray-500 text-xs">CCGrass — FIFA Quality</div>
+              <div className="text-white font-bold text-lg">Materiales Importados</div>
+              <div className="text-gray-500 text-xs">Todos con homologaciones y certificaciones</div>
             </div>
           </div>
         </div>

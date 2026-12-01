@@ -13,7 +13,7 @@ import { getPublishedHeroSlides } from "@/lib/hero-management";
 
 export const metadata = {
   title: "Construcción de Canchas Deportivas y Pistas de Pádel | Proyectos y Montajes",
-  description: "Especialistas en diseño y construcción de pistas de Pádel, canchas de fútbol sintéticas y campos de golf con estándares profesionales y materiales europeos certificados.",
+  description: "Especialistas en diseño y construcción de pistas de Pádel, canchas de fútbol sintéticas y campos de golf con estándares profesionales y materiales importados certificados.",
 };
 
 const CANCHAS_HERO_SLIDES: HeroSlide[] = [
@@ -49,7 +49,7 @@ const CANCHAS_HERO_SLIDES: HeroSlide[] = [
 
 const CANCHAS_STATS = [
   { value: "20+ Años", label: "Experiencia Constructiva" },
-  { value: "FIP / WPT", label: "Medidas Reglamentarias" },
+  { value: "FIP / FEP", label: "Medidas Reglamentarias" },
   { value: "Hasta 8 Años", label: "Garantía de Fábrica UV" },
 ];
 
@@ -58,7 +58,7 @@ const DISCIPLINAS = [
     id: "padel",
     name: "Pistas de Pádel",
     icon: "court-padel-badge-isometric" as const,
-    subtitle: "Medidas FIP & WPT",
+    subtitle: "Medidas FIP & FEP",
     description: "Cristal templado de 12mm, estructura galvanizada y césped texturizado monofilamento de 12mm.",
   },
   {
@@ -108,7 +108,7 @@ export default async function CanchasDeportivasPage() {
         badge="Ingeniería Deportiva de Competición"
         title="Canchas Deportivas y"
         titleAccent="Pistas de Pádel"
-        description="Diseñamos y construimos infraestructura deportiva de alto rendimiento bajo estándares WPT y FIFA. Geometría exacta, drenaje profundo y máxima durabilidad."
+        description="Diseñamos y construimos infraestructura deportiva de alto rendimiento con pistas de pádel homologadas por la Federación Española de Pádel y estándares FIFA. Geometría exacta, drenaje profundo y máxima durabilidad."
         stats={CANCHAS_STATS}
         slides={heroSlides}
       />

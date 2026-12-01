@@ -12,75 +12,61 @@ import {
 import { getPublishedHeroSlides } from "@/lib/hero-management";
 
 export const metadata = {
-  title: "Parques Infantiles de Alta Seguridad y Pisos EPDM | Proyectos y Montajes",
-  description: "Diseño e instalación de parques infantiles para conjuntos residenciales, colegios y parques públicos. Seguridad europea EN-1177 y durabilidad garantizada.",
+  title: "Parques Infantiles con Grama Sintética y Shockpad | Proyectos y Montajes",
+  description: "Diseño e instalación de parques infantiles para conjuntos residenciales, colegios y parques públicos. Grama sintética sobre shockpad amortiguante y durabilidad garantizada.",
 };
 
 const PARQUES_HERO_SLIDES: HeroSlide[] = [
   {
     src: "/images/drive organice/parques/15d81928-0e73-46bd-b651-897cd955e52b.jpg",
     alt: "Parque infantil modular multitorre instalado en conjunto residencial",
-    title: "Parque Infantil Modular Multitorre",
+    title: "Parque Infantil en Conjunto Residencial",
     location: "Conjunto Residencial Campestre",
-    tag: "Módulos Lúdicos",
+    tag: "Grama y Shockpad",
   },
   {
     src: "/images/drive organice/parques/1f33c515-446d-4452-81d3-ed1df4d15211.JPG",
-    alt: "Piso amortiguante de caucho EPDM vaciado continuo de alta seguridad",
-    title: "Piso Amortiguante EPDM Continuo",
+    alt: "Piso amortiguante de grama sintética con shockpad de alta seguridad",
+    title: "Piso Amortiguante Shockpad",
     location: "Área Recreativa Infantil",
     tag: "Seguridad EN-1177",
   },
   {
     src: "/images/drive organice/parques/207e5725-8eb2-4049-8a03-5ab905d1b1ee.jpg",
     alt: "Circuito recreativo infantil con madera inmunizada y tobogán",
-    title: "Estructura Recreativa en Madera Inmunizada",
+    title: "Parque Infantil Llamativo y de Calidad",
     location: "Urbanización Cerrada",
-    tag: "Módulos de Madera",
+    tag: "Parque Infantil",
   },
   {
     src: "/images/drive organice/parques/IMG_4629.JPG",
     alt: "Zona de juegos infantiles con estimulación motriz y destreza",
-    title: "Zona de Estimulación Motriz y Juegos",
+    title: "Zona de Juegos Infantiles",
     location: "Club Social e Institucional",
-    tag: "Equipamiento Lúdico",
+    tag: "Parque Infantil",
   },
 ];
 
 const PARQUES_STATS = [
   { value: "20+ Años", label: "Experiencia en Obras" },
   { value: "EN-1177", label: "Criterio HIC de Caída" },
-  { value: "EPDM", label: "Caucho Vaciado Continuo" },
+  { value: "Shockpad", label: "Base Amortiguante" },
 ];
 
 const SOLUCIONES_RECREATIVAS = [
   {
-    id: "modulares",
-    name: "Parques Modulares",
-    icon: "playground-modular-castle" as const,
-    subtitle: "Desarrollo Motor & Juego",
-    description: "Torres multinivel, toboganes de espiral, pasarelas colgantes y rampas fabricadas en acero galvanizado y polietileno HDPE de alta densidad.",
+    id: "grama",
+    name: "Grama Sintética para Parques",
+    icon: "landscaping-fibers" as const,
+    subtitle: "Suave, Limpia y Segura",
+    description: "Césped sintético de alto tráfico con filtro UV, sin lodo ni polvo, suave al contacto y listo para el uso diario de los niños.",
   },
   {
-    id: "epdm",
-    name: "Pisos Amortiguantes EPDM",
+    id: "shockpad",
+    name: "Shockpad Amortiguante",
     icon: "playground-safety-floor" as const,
-    subtitle: "Seguridad Continua Anti-Impacto",
-    description: "Superficie continua vaciada in-situ con base amortiguante SBR y capa de desgaste EPDM en color. Elimina juntas peligrosas y absorbe caídas críticas.",
-  },
-  {
-    id: "biosaludables",
-    name: "Gimnasios Biosaludables",
-    icon: "outdoor-fitness-gym" as const,
-    subtitle: "Acondicionamiento al Aire Libre",
-    description: "Equipamiento cardiovascular y de movilidad articular para adultos y jóvenes, con pintura electrostática resistente a la intemperie.",
-  },
-  {
-    id: "calistenia",
-    name: "Estaciones de Calistenia",
-    icon: "calisthenics-frame" as const,
-    subtitle: "Fitness Urbano de Alto Desempeño",
-    description: "Estructuras de barras paralelas, dominadas y anillas con soldadura reforzada para entrenamiento funcional en parques urbanos y clubes.",
+    subtitle: "Seguridad Anti-Impacto",
+    description: "Base amortiguante instalada bajo la grama que absorbe el impacto de las caídas y protege a los más pequeños.",
   },
 ];
 
@@ -93,8 +79,8 @@ export default async function ParquesInfantilesPage() {
       <ServiceHeroSlider
         badge="Ingeniería Recreativa y Seguridad Infantil"
         title="Parques Infantiles y"
-        titleAccent="Pisos de Seguridad"
-        description="Creamos entornos recreativos que estimulan la imaginación y protegen a los más pequeños. Módulos lúdicos certificados, pisos amortiguantes EPDM y circuitos saludables."
+        titleAccent="Grama y Shockpad"
+        description="Creamos entornos recreativos que estimulan la imaginación y protegen a los más pequeños. Grama sintética sobre shockpad amortiguante: una superficie segura, llamativa y de calidad."
         stats={PARQUES_STATS}
         slides={heroSlides}
       />
@@ -103,17 +89,17 @@ export default async function ParquesInfantilesPage() {
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-6 w-full">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/20 text-brand-dark text-xs font-bold uppercase tracking-widest mb-3">
-            Infraestructura Recreativa Integral
+            Superficies para Parques Infantiles
           </div>
           <h2 className="text-3xl md:text-4xl font-black text-brand-dark tracking-tight">
-            Cuatro Soluciones para Espacios Públicos y Residenciales
+            Dos Soluciones para Espacios Públicos y Residenciales
           </h2>
           <p className="text-gray-600 text-base md:text-lg mt-3">
-            Más que suministrar juegos, diseñamos e instalamos sistemas completos de bienestar que valorizan las áreas comunes de su copropiedad o institución.
+            Instalamos la superficie: grama sintética sobre shockpad amortiguante para las áreas de juego de su copropiedad o institución.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
           {SOLUCIONES_RECREATIVAS.map((sol) => (
             <div
               key={sol.id}
@@ -144,7 +130,7 @@ export default async function ParquesInfantilesPage() {
               <div className="relative h-64 w-full rounded-xl overflow-hidden shadow-lg border border-gray-100">
                 <Image
                   src="/images/drive organice/parques/1f33c515-446d-4452-81d3-ed1df4d15211.JPG"
-                  alt="Parque infantil modular con piso de caucho"
+                  alt="Parque infantil con grama sintética y shockpad"
                   fill
                   sizes="(max-width: 768px) 50vw, 25vw"
                   className="object-cover"
@@ -153,7 +139,7 @@ export default async function ParquesInfantilesPage() {
               <div className="relative h-64 w-full rounded-xl overflow-hidden shadow-lg mt-8 border border-gray-100">
                 <Image
                   src="/images/drive organice/parques/207e5725-8eb2-4049-8a03-5ab905d1b1ee.jpg"
-                  alt="Estructura de juego para conjunto residencial"
+                  alt="Parque infantil en conjunto residencial"
                   fill
                   sizes="(max-width: 768px) 50vw, 25vw"
                   className="object-cover"
@@ -178,7 +164,7 @@ export default async function ParquesInfantilesPage() {
                     <ShieldSafetyIcon size={36} className="text-brand-green" />
                   </div>
                   <span className="text-brand-dark font-medium text-sm md:text-base">
-                    Estructuras en acero galvanizado termoesmaltado y plásticos rotomoldeados HDPE con filtro UV.
+                    Grama sintética de alto tráfico con filtro UV, suave al contacto y de colores llamativos.
                   </span>
                 </li>
                 <li className="flex items-center">
@@ -186,7 +172,7 @@ export default async function ParquesInfantilesPage() {
                     <FloorShockpadIcon size={36} className="text-brand-gold" />
                   </div>
                   <span className="text-brand-dark font-medium text-sm md:text-base">
-                    Pisos de caucho EPDM vaciado in-situ sin uniones ni filos cortantes para absorción de impacto.
+                    Shockpad amortiguante bajo la grama para absorber el impacto de las caídas.
                   </span>
                 </li>
                 <li className="flex items-center">
@@ -194,7 +180,7 @@ export default async function ParquesInfantilesPage() {
                     <ParquesLinearIcon size={36} className="text-brand-green" />
                   </div>
                   <span className="text-brand-dark font-medium text-sm md:text-base">
-                    Módulos inclusivos y accesibles diseñados para diferentes grupos de edad y motricidad.
+                    Superficie limpia, sin lodo ni polvo y de mínimo mantenimiento.
                   </span>
                 </li>
                 <li className="flex items-center">
@@ -202,7 +188,7 @@ export default async function ParquesInfantilesPage() {
                     <ModularCastleIcon size={36} className="text-brand-gold" />
                   </div>
                   <span className="text-brand-dark font-medium text-sm md:text-base">
-                    Configuraciones modulares personalizables al metraje y presupuesto de cada proyecto.
+                    Instalación a la medida del metraje y presupuesto de cada proyecto.
                   </span>
                 </li>
               </ul>
@@ -215,7 +201,7 @@ export default async function ParquesInfantilesPage() {
                     Seguridad Certificada EN-1177
                   </span>
                   <p className="text-gray-200 text-sm leading-snug">
-                    Pisos amortiguantes de caucho EPDM continuo vaciados in-situ y estructuras ensayadas para alturas críticas de impacto (HIC).
+                    Shockpad bajo grama sintética dimensionado para las alturas críticas de caída (HIC).
                   </p>
                 </div>
               </div>
@@ -229,7 +215,7 @@ export default async function ParquesInfantilesPage() {
         service="parques"
         customEyebrow="Archivo Técnico de Parques"
         customTitle="Cada zona de juego, resuelta hasta el último detalle."
-        customDescription="Recorra más de 200 instalaciones de módulos recreativos, vaciado de pisos continuos de caucho EPDM amortiguante y zonas de juego inclusivas en proyectos residenciales e institucionales."
+        customDescription="Recorra instalaciones de parques infantiles con grama sintética y shockpad amortiguante en proyectos residenciales e institucionales."
       />
 
       {/* Embedded Lead Capture */}

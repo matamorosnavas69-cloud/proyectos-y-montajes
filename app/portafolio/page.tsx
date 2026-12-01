@@ -53,7 +53,7 @@ export default async function PortafolioPage() {
             Nuestro <span className="text-brand-gold">Portafolio</span>
           </h1>
           <p className="text-lg md:text-xl font-light text-gray-300 max-w-2xl mx-auto">
-            Resultados tangibles y acabados de estándar europeo. Más de 20 años transformando espacios en infraestructuras deportivas de clase mundial.
+            Resultados tangibles y acabados de alta calidad. Más de 20 años transformando espacios en Colombia.
           </p>
         </div>
       </section>
@@ -139,16 +139,10 @@ export default async function PortafolioPage() {
               <div className="w-16 h-16 bg-brand-green/10 text-brand-green rounded-full flex items-center justify-center mx-auto mb-4 font-black text-2xl">
                 🏗️
               </div>
-              <h3 className="text-2xl font-black text-brand-dark mb-2">Aún no hay proyectos publicados</h3>
-              <p className="text-gray-500 max-w-md mx-auto mb-6 text-sm">
-                Inicia sesión como administrador para publicar canchas de pádel, campos sintéticos, parques infantiles y proyectos de paisajismo con fotos directas en Supabase.
+              <h3 className="text-2xl font-black text-brand-dark mb-2">Estamos trabajando en ello</h3>
+              <p className="text-gray-500 max-w-md mx-auto text-sm">
+                Pronto compartiremos aquí nuestros proyectos más recientes.
               </p>
-              <Link
-                href="/admin/proyectos"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-brand-gold hover:bg-yellow-400 text-brand-dark font-black text-sm transition-all shadow-md"
-              >
-                Acceder al Panel Admin
-              </Link>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

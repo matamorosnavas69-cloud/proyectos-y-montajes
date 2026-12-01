@@ -48,9 +48,9 @@ export const SUBCATEGORIES_BY_CATEGORY: Record<string, { id: string; label: stri
     { id: 'general', label: 'General / Canchas' },
   ],
   parques: [
-    { id: 'modulos', label: 'Módulos y Castillos' },
-    { id: 'caucho', label: 'Pisos de Caucho EPDM' },
-    { id: 'inclusivos', label: 'Juegos Inclusivos' },
+    { id: 'modulos', label: 'Parques Infantiles' },
+    { id: 'caucho', label: 'Pisos Amortiguantes' },
+    { id: 'inclusivos', label: 'Zonas de Juego' },
     { id: 'bio-saludable', label: 'Gimnasios Bio-saludables' },
     { id: 'general', label: 'General / Parques' },
   ],
@@ -89,15 +89,15 @@ export const SERVICES_CONFIG = {
   },
   parques: {
     slug: 'parques' as ServiceSlug,
-    name: 'Parques Infantiles Integrales',
+    name: 'Parques Infantiles',
     eyebrow: 'Recreación y seguridad certificada',
     title: 'Cada zona de juego, resuelta hasta el último detalle.',
-    description: 'Recorra una selección de instalaciones reales: módulos recreativos de alta resistencia, pisos amortiguantes continuos de caucho EPDM y espacios inclusivos.',
+    description: 'Recorra una selección de instalaciones reales: parques infantiles con grama sintética y shockpad amortiguante.',
     subcategories: [
       { id: 'todos', label: 'Todos los proyectos' },
-      { id: 'modulos', label: 'Módulos y Castillos' },
-      { id: 'caucho', label: 'Pisos de Caucho EPDM' },
-      { id: 'inclusivos', label: 'Juegos Inclusivos' },
+      { id: 'modulos', label: 'Parques Infantiles' },
+      { id: 'caucho', label: 'Pisos Amortiguantes' },
+      { id: 'inclusivos', label: 'Zonas de Juego' },
     ],
   },
   paisajismo: {
@@ -269,16 +269,16 @@ function classifyAsset(
       title = 'Instalación y Pruebas de Seguridad';
     } else if (lowerName.includes('epdm') || lowerName.includes('caucho') || lowerName.includes('piso')) {
       subcategory = 'caucho';
-      badge = 'Piso EPDM';
-      title = 'Piso de Seguridad Continuo Antigolpes';
+      badge = 'Piso Shockpad';
+      title = 'Piso Amortiguante con Shockpad';
     } else if (lowerName.includes('inclusiv') || lowerName.includes('acces')) {
       subcategory = 'inclusivos';
-      badge = 'Inclusivo';
-      title = 'Módulo Infantil de Acceso Universal';
+      badge = 'Zona de Juego';
+      title = 'Zona de Juego Infantil';
     } else {
       subcategory = 'modulos';
-      badge = 'Módulo Recreativo';
-      title = 'Parque Infantil Estructura de Alto Tráfico';
+      badge = 'Parque Infantil';
+      title = 'Parque Infantil Llamativo y de Calidad';
     }
   } else if (serviceHint === 'paisajismo' || effectiveCategory === 'residencial' || effectiveCategory === 'piscina') {
     if (isVideo) {

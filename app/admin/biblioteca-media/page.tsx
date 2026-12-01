@@ -56,9 +56,9 @@ const SUBCAT_OPTIONS: Record<string, { id: string; label: string }[]> = {
     { id: 'general', label: 'General / Canchas' },
   ],
   parques: [
-    { id: 'modulos', label: 'Módulos y Castillos' },
-    { id: 'caucho', label: 'Pisos de Caucho EPDM' },
-    { id: 'inclusivos', label: 'Juegos Inclusivos' },
+    { id: 'modulos', label: 'Parques Infantiles' },
+    { id: 'caucho', label: 'Pisos Amortiguantes' },
+    { id: 'inclusivos', label: 'Zonas de Juego' },
     { id: 'bio-saludable', label: 'Gimnasios Bio-saludables' },
     { id: 'general', label: 'General / Parques' },
   ],

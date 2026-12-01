@@ -765,23 +765,23 @@ export default function HeroManagementSection() {
                     }
                     description={
                       activeService === 'canchas'
-                        ? 'Diseñamos y construimos infraestructura deportiva de alto rendimiento bajo estándares WPT y FIFA.'
+                        ? 'Diseñamos y construimos infraestructura deportiva de alto rendimiento con pistas homologadas por la Federación Española de Pádel y estándares FIFA.'
                         : activeService === 'parques'
-                        ? 'Módulos lúdicos certificados, pisos amortiguantes EPDM y circuitos recreativos integrales.'
-                        : 'Grama sintética decorativa premium, jardines verticales y sistemas de drenaje sin mantenimiento.'
+                        ? 'Parques infantiles con grama sintética y shockpad amortiguante.'
+                        : 'Grama sintética decorativa premium, y jardines verticales sin mantenimiento.'
                     }
                     stats={
                       activeService === 'canchas'
                         ? [
                             { value: '20+ Años', label: 'Experiencia' },
-                            { value: 'FIP / WPT', label: 'Medidas' },
+                            { value: 'FIP / FEP', label: 'Medidas' },
                             { value: 'Hasta 8 Años', label: 'Garantía UV' },
                           ]
                         : activeService === 'parques'
                         ? [
                             { value: '20+ Años', label: 'Obras' },
                             { value: 'EN-1177', label: 'Criterio HIC' },
-                            { value: 'EPDM', label: 'Caucho Continuo' },
+                            { value: 'Shockpad', label: 'Amortiguante' },
                           ]
                         : [
                             { value: 'Cero Riego', label: 'Eficiencia' },

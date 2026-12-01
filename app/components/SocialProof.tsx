@@ -26,7 +26,7 @@ export default function SocialProof() {
 
           {/* Additional trust indicator */}
           <div className="flex items-center gap-8">
-            <span className="text-48 font-black text-brand-gold">+500</span>
+            <span className="text-48 font-black text-brand-gold">+1.000</span>
             <span className="text-[14px] font-bold text-gray-500 leading-tight">
               Proyectos
               <br />

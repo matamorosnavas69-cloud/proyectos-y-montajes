@@ -55,7 +55,7 @@ export default function Services() {
                 </div>
 
                 <p className="text-gray-600 mb-6 text-sm lg:text-base flex-grow leading-relaxed">
-                  Construcción de pistas de Pádel (estándar WPT), canchas de fútbol sintéticas con certificación FIFA y greens de golf profesionales.
+                  Construcción de pistas de Pádel homologadas por la Federación Española de Pádel, canchas de fútbol sintéticas con certificación FIFA y greens de golf profesionales.
                 </p>
                 <div className="flex items-center text-brand-dark font-bold text-sm lg:text-base group-hover:text-brand-gold transition-colors pt-3 border-t border-gray-100">
                   Ver Especificaciones Técnicas{" "}
@@ -106,10 +106,10 @@ export default function Services() {
                 </div>
 
                 <p className="text-gray-600 mb-6 text-sm lg:text-base flex-grow leading-relaxed">
-                  Módulos de juego de alta seguridad, pisos amortiguantes EPDM continuo y áreas biosaludables para urbanismos y clubes.
+                  Parques infantiles con grama sintética y shockpad amortiguante: una superficie segura, llamativa y de calidad.
                 </p>
                 <div className="flex items-center text-brand-dark font-bold text-sm lg:text-base group-hover:text-brand-gold transition-colors pt-3 border-t border-gray-100">
-                  Explorar Módulos y Pisos{" "}
+                  Explorar Parques Infantiles{" "}
                   <span className="ml-2 group-hover:translate-x-1.5 transition-transform">&rarr;</span>
                 </div>
               </div>
@@ -157,7 +157,7 @@ export default function Services() {
                 </div>
 
                 <p className="text-gray-600 mb-6 text-sm lg:text-base flex-grow leading-relaxed">
-                  Paisajismo residencial y comercial con grama sintética premium, muros verdes verticales y sistemas de drenaje perimetral.
+                  Paisajismo residencial y comercial con grama sintética premium y muros verdes verticales.
                 </p>
                 <div className="flex items-center text-brand-dark font-bold text-sm lg:text-base group-hover:text-brand-gold transition-colors pt-3 border-t border-gray-100">
                   Ver Proyectos Residenciales{" "}
