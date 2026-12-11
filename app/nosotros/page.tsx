@@ -5,6 +5,7 @@ import { EB_Garamond } from "next/font/google";
 import QuoteSimulator from "@/app/components/QuoteSimulator";
 import Opening from "./Opening";
 import Office from "./Office";
+import Territory from "./Territory";
 import TurfSection from "./TurfSection";
 import Questions from "./Questions";
 import Voice from "./Voice";
@@ -152,6 +153,8 @@ export default function NosotrosPage() {
       <TurfSection />
 
       <Questions />
+
+      <Territory />
 
       <section className={s.word}>
         <blockquote><Words>“Yo siempre quedo bien.”</Words></blockquote>

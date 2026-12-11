@@ -8,6 +8,7 @@ public/*
 !public/audio/
 !public/hero/
 !public/hero/**
+!public/creditos.txt
 !public/favicon.ico
 !public/apple-touch-icon.png
 !public/icon-192.png

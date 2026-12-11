@@ -1,0 +1,212 @@
+.territory {
+  height: 420vh;
+  margin-top: var(--gap);
+}
+
+.stage {
+  position: sticky;
+  top: 80px; /* alto del header */
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 112px);
+  height: calc(100vh - 80px);
+  height: calc(100svh - 80px);
+  padding: 24px var(--gutter);
+}
+
+.map {
+  justify-self: center;
+  width: 100%;
+  height: min(100%, 780px);
+  min-height: 0;
+  overflow: visible;
+}
+
+.land {
+  fill: #edf3f0;
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+/* El verde sube desde el borde de abajo de cada departamento. */
+.grass {
+  --fill: 0;
+  fill: #3f9a63;
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  clip-path: inset(calc((1 - var(--fill)) * 100%) -1% -1% -1%);
+}
+
+.grass[data-stage="0"] {
+  fill: #0d5c54;
+}
+
+.grass[data-stage="1"] {
+  fill: #1f7c5c;
+}
+
+.home {
+  fill: #b7ec54;
+}
+
+.pulse {
+  fill: none;
+  stroke: #b7ec54;
+  stroke-width: 1.5;
+}
+
+.copy h2 {
+  font-size: clamp(2.3rem, 4.4vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.copy ol {
+  display: grid;
+  margin-top: clamp(28px, 5vh, 52px);
+}
+
+.copy li {
+  max-width: 25rem;
+}
+
+.copy h3 {
+  margin-bottom: 10px;
+  color: var(--green);
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.copy li p {
+  color: var(--soft);
+}
+
+/* Una etapa a la vez, al ritmo del mapa. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 500.02px) {
+  .copy li {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    transition: visibility 0s 0.22s;
+  }
+
+  .copy li > * {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .territory[data-step="0"] li:nth-child(1),
+  .territory[data-step="1"] li:nth-child(2),
+  .territory[data-step="2"] li:nth-child(3) {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .territory[data-step="0"] li:nth-child(1) > *,
+  .territory[data-step="1"] li:nth-child(2) > *,
+  .territory[data-step="2"] li:nth-child(3) > * {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease 0.18s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.18s;
+  }
+
+  .territory li:nth-child(n) > :nth-child(2) {
+    transition-delay: 0.28s;
+  }
+
+  .territory li:nth-child(n) > :nth-child(3) {
+    transition-delay: 0.4s;
+  }
+
+  .pulse {
+    animation: pulse 2.4s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    from {
+      opacity: 0.9;
+      transform: scale(0.7);
+    }
+
+    to {
+      opacity: 0;
+      transform: scale(3);
+    }
+  }
+}
+
+@media (max-width: 899px) {
+  .territory {
+    height: 360vh;
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 20px;
+    padding: 16px var(--gutter) 84px;
+  }
+
+  .copy h2 {
+    font-size: clamp(1.9rem, 8vw, 3rem);
+  }
+
+  .copy ol {
+    margin-top: 16px;
+  }
+
+  .copy h3 {
+    margin-bottom: 4px;
+    font-size: 1.4rem;
+  }
+
+  .copy li p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
+/* Celulares de pantalla corta: más espacio para el mapa. */
+@media (max-width: 899px) and (max-height: 740px) {
+  .stage {
+    gap: 12px;
+    padding-block: 10px 14px;
+  }
+
+  .copy h2 {
+    font-size: 1.7rem;
+  }
+
+  .copy ol {
+    margin-top: 10px;
+  }
+}
+
+/* Sin movimiento o celular acostado: el mapa ya está lleno y se leen las tres etapas.
+   La media query debe coincidir con la de useScene.ts */
+@media (prefers-reduced-motion: reduce), (max-height: 500px) {
+  .territory,
+  .stage {
+    height: auto;
+  }
+
+  .stage {
+    position: static;
+  }
+
+  .map {
+    height: auto;
+    max-height: 640px;
+  }
+
+  .grass {
+    clip-path: none;
+  }
+
+  .copy ol {
+    gap: 24px;
+  }
+}

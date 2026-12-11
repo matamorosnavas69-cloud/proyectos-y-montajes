@@ -1,0 +1,6 @@
+Créditos de material de terceros
+
+Mapa de Colombia (página Nosotros)
+Adaptado de svg-maps, de Victor Cazanave: https://github.com/VictorCazanave/svg-maps
+Licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Cambios: colores, orden y nombres de algunos departamentos, y animación.
