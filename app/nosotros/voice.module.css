@@ -1,0 +1,71 @@
+.voice {
+  display: block;
+  margin-block-start: 0.5rem;
+}
+
+.transcript {
+  display: block;
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  padding: 0 2px;
+  color: #4b6462;
+  font: 500 0.875rem/1.2 system-ui, sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 2px solid #0d5c54;
+  outline-offset: 2px;
+}
+
+.icon {
+  display: grid;
+  flex: 0 0 30px;
+  place-items: center;
+  block-size: 30px;
+  border: 1px solid #0d5c54;
+  border-radius: 50%;
+  color: #0d5c54;
+}
+
+.label {
+  min-inline-size: 9rem;
+  transition: color 160ms ease;
+}
+
+.button:hover .label {
+  color: #0d5c54;
+}
+
+.track {
+  position: absolute;
+  inset: auto 2px 1px;
+  block-size: 2px;
+  background: #e2ebe9;
+}
+
+.track > span {
+  display: block;
+  block-size: 100%;
+  background: #0d5c54;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label {
+    transition: none;
+  }
+}

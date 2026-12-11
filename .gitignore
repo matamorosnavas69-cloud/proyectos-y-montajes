@@ -5,6 +5,7 @@
 public/*
 !public/brand/
 !public/images/
+!public/audio/
 !public/hero/
 !public/hero/**
 !public/favicon.ico
@@ -14,6 +15,7 @@ public/*
 public/images/*
 !public/images/logo/
 !public/images/og-image.jpg
+!public/images/nosotros/
 !public/images/before-after/
 !public/images/before-after/**
 public/images/drive organice/**

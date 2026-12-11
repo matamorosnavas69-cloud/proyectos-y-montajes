@@ -1,137 +1,194 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { EB_Garamond } from "next/font/google";
 import QuoteSimulator from "@/app/components/QuoteSimulator";
-import BrandIcon from "@/app/components/icons/BrandIcon";
-import PadelLinearIcon from "@/app/components/icons/PadelLinearIcon";
-import ParquesLinearIcon from "@/app/components/icons/ParquesLinearIcon";
-import PaisajismoLinearIcon from "@/app/components/icons/PaisajismoLinearIcon";
+import Opening from "./Opening";
+import Office from "./Office";
+import TurfSection from "./TurfSection";
+import Voice from "./Voice";
+import Words from "./Words";
+import s from "./nosotros.module.css";
 
-export const metadata = {
-  title: "Nosotros | 20 Años de Experiencia | Proyectos y Montajes",
-  description: "Conoce a Proyectos y Montajes, expertos con más de 20 años de trayectoria en construcción de infraestructura deportiva, parques infantiles y paisajismo.",
+// Serif de la misma estirpe que la del titular de El Frente en 2008.
+const display = EB_Garamond({ subsets: ["latin"], variable: "--font-display" });
+
+export const metadata: Metadata = {
+  title: "Nosotros | Pioneros en grama sintética en Colombia | Proyectos y Montajes",
+  description:
+    "La historia de Hermes López y Proyectos y Montajes: 20 años importando, distribuyendo e instalando grama sintética deportiva, recreativa y decorativa en Colombia.",
 };
+
+const USES = [
+  {
+    name: "Deportiva",
+    text: "Canchas de fútbol, pádel y tenis.",
+    href: "/servicios/canchas-deportivas",
+    src: "/images/futbol/IMG_7565.JPG",
+    alt: "Cancha de fútbol en grama sintética vista desde la tribuna",
+  },
+  {
+    name: "Recreativa",
+    text: "Zonas infantiles y espacios de juego.",
+    href: "/servicios/parques-infantiles",
+    src: "/images/drive%20organice/parques/15d81928-0e73-46bd-b651-897cd955e52b.jpg",
+    alt: "Zona infantil con grama sintética y cuadros de colores con letras",
+  },
+  {
+    name: "Decorativa",
+    text: "Terrazas, balcones, techos y jardines.",
+    href: "/servicios/paisajismo",
+    src: "/images/drive%20organice/piscina/IMG_3672.JPG",
+    alt: "Borde de piscina cubierto con grama sintética",
+  },
+];
 
 export default function NosotrosPage() {
   return (
-    <div className="flex flex-col w-full bg-brand-light">
-      {/* Hero Section */}
-      <section className="relative w-full py-32 md:py-48 bg-brand-dark overflow-hidden flex items-center justify-center">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-transparent to-brand-dark/40 z-10"></div>
-          <div
-            className="w-full h-full bg-cover bg-center opacity-90 transition-opacity duration-700"
-            style={{
-              backgroundImage:
-                "url('/images/padel/IMG_3348.PNG')",
-            }}
-          ></div>
-        </div>
-        
-        <div className="relative z-20 max-w-4xl mx-auto px-6 text-center text-white">
-          <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight drop-shadow-lg">
-            Nuestra <span className="text-gradient-gold">Trayectoria</span>
-          </h1>
-          <p className="text-xl md:text-2xl font-light text-gray-100 max-w-2xl mx-auto drop-shadow-md">
-            Más de dos décadas transformando espacios en Colombia con ingeniería de precisión y materiales de vanguardia.
-          </p>
-        </div>
+    <div className={`${display.variable} ${s.page}`}>
+      <Opening />
+
+      <section className={s.about}>
+        <h2 className={s.statement}>
+          <Words>
+            Proyectos y Montajes importa, distribuye e instala grama sintética. Solo eso, desde hace 20 años.
+          </Words>
+        </h2>
+        <p className={s.aboutText}>
+          Somos pioneros y estamos entre las empresas más antiguas del sector en Colombia. Nos
+          especializamos en la grama y en lo que la acompaña: mallas para canchas y pisos para
+          gimnasios.
+        </p>
+        <ul className={s.uses}>
+          {USES.map((use) => (
+            <li key={use.name}>
+              <Link href={use.href}>
+                <span className={s.useImage}>
+                  <Image src={use.src} alt={use.alt} fill sizes="(min-width: 900px) 50vw, 100vw" />
+                </span>
+                <strong>{use.name}</strong>
+                <span>{use.text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* The Story */}
-      <section className="py-24 max-w-5xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <section className={s.story}>
+        <h2><Words>Antes de la grama hubo un mostrador</Words></h2>
+
+        <article className={s.chapter}>
+          <h3>1949</h3>
           <div>
-            <h2 className="text-4xl font-black text-brand-dark mb-6">20 Años Construyendo Excelencia</h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-6">
-              En <strong className="text-brand-dark">Proyectos y Montajes</strong>, no somos simplemente instaladores de grama. Somos una empresa de ingeniería especializada en la creación de ecosistemas deportivos, recreativos y paisajísticos que perduran en el tiempo.
+            <p className={s.lead}>
+              El padre de don Hermes, también Hermes López, funda Casa Hermes en Bucaramanga.
             </p>
-            <p className="text-gray-600 text-lg leading-relaxed mb-8">
-              Nuestro enfoque principal es la rentabilidad de tu inversión. Entendemos que una cancha de Pádel, una escuela de Fútbol o un complejo residencial requieren infraestructura que resista el tráfico extremo sin perder sus propiedades estéticas ni de seguridad.
+            <p>
+              Era un almacén que conocía todo el mundo. Si vendía una nevera, también tenía la
+              bandeja, el compresor y cada repuesto. Don Hermes pasó por todos los puestos:
+              mostrador, bodega, entregas y caja.
             </p>
-            
-            <div className="grid grid-cols-2 gap-6">
-              <div className="border-l-4 border-brand-green pl-4">
-                <div className="text-3xl font-black text-brand-dark">20+</div>
-                <div className="text-sm font-bold text-gray-500 uppercase tracking-wide">Años de Exp.</div>
-              </div>
-              <div className="border-l-4 border-brand-gold pl-4">
-                <div className="text-3xl font-black text-brand-dark">1.000+</div>
-                <div className="text-sm font-bold text-gray-500 uppercase tracking-wide">Proyectos Entregados</div>
-              </div>
+            <blockquote>
+              <Voice src="pinitos" topic="sus primeros pinitos en ventas">
+                Ahí aprendí yo, hice mis primeros pinitos en ventas. Yo pasé por todos los puestos en Casa Hermes.
+              </Voice>
+            </blockquote>
+          </div>
+        </article>
+
+        <article className={s.chapter}>
+          <h3>Tapisol</h3>
+          <div>
+            <p className={s.lead}>Una fábrica de alfombras descubre la grama.</p>
+            <p>
+              Los apartamentos de Bogotá cambiaron la alfombra por la cerámica, y Tapisol encontró
+              otro uso para sus telares: tejer grama sintética. Don Hermes recibió la distribución
+              para el Oriente colombiano.
+            </p>
+          </div>
+        </article>
+
+        <article className={s.chapter}>
+          <h3>2006</h3>
+          <div>
+            <p className={s.lead}>Nace Proyectos y Montajes.</p>
+            <p>
+              En esa época casi todo el mundo jugaba en canchas de arena. La grama natural era
+              escasa y costosa de mantener. Las primeras canchas sintéticas fueron pequeñas, para
+              clubes y particulares. Después llegaron los empresarios que las alquilaban por horas,
+              y la gente las llenó.
+            </p>
+            <blockquote>
+              <Voice src="millonada" topic="el alquiler de las primeras canchas">
+                Hace 20 años, alquilar una cancha sintética valía 100.000 pesos la hora. En esa época, eso era una millonada.
+              </Voice>
+            </blockquote>
+          </div>
+        </article>
+
+        <article className={s.chapter}>
+          <h3>Hoy</h3>
+          <div>
+            <p className={s.lead}>También pádel, con el kit completo de fábrica.</p>
+            <p>
+              La estructura metálica, los vidrios y la grama llegan juntos y del mismo fabricante.
+              Por eso podemos responder por la garantía de toda la cancha.
+            </p>
+            <div className={s.padel}>
+              <Image
+                src="/images/padel/7ad44112-8715-477f-a253-8cd0c796ba8b.jpg"
+                alt="Cancha de pádel con grama azul, estructura verde y vidrios"
+                fill
+                sizes="(min-width: 900px) 55vw, 100vw"
+              />
             </div>
           </div>
-          
-          <div className="relative">
-            <img src="/images/futbol/3ACAD10F-DF5C-4A03-988E-72406A244748.JPG" alt="CCGrass FIFA Quality — Proveedor certificado" className="rounded-2xl shadow-2xl z-10 relative" />
-            <div className="absolute -bottom-8 -left-8 bg-brand-gold p-8 rounded-xl shadow-xl z-20 hidden md:block max-w-xs">
-              <p className="font-bold text-brand-dark italic">"Nuestra garantía no es un papel, es la calidad de los materiales importados con los que construimos."</p>
-            </div>
-          </div>
-        </div>
+        </article>
       </section>
 
-      {/* Certifications & Materials */}
-      <section className="py-24 bg-white border-y border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-green/10 text-brand-green text-xs font-bold uppercase tracking-widest mb-3">
-            Rigor de Ingeniería
-          </div>
-          <h2 className="text-3xl md:text-4xl font-black text-brand-dark mb-16">Calidad y Normativa Internacional</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            <div className="flex flex-col items-center p-8 rounded-2xl border border-gray-100 shadow-sm bg-white hover:shadow-xl transition-all duration-300 group hover:border-brand-green/30">
-              <div className="w-full h-56 sm:h-64 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300">
-                <BrandIcon name="padel-court-isometric" size={240} className="drop-shadow-xl select-none" />
-              </div>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-brand-green/10 flex items-center justify-center shrink-0 border border-brand-green/20">
-                  <PadelLinearIcon size={28} className="text-brand-green" />
-                </div>
-                <h3 className="text-xl font-black text-brand-dark group-hover:text-brand-green transition-colors">Certificación FIFA &amp; WPT</h3>
-              </div>
-              <p className="text-gray-600 text-sm leading-relaxed text-center">
-                Instalamos gramas sintéticas monofilamento avaladas por laboratorios internacionales, garantizando bote perfecto y tracción biomecánica.
-              </p>
-            </div>
-            
-            <div className="flex flex-col items-center p-8 rounded-2xl border border-gray-100 shadow-sm bg-white hover:shadow-xl transition-all duration-300 group hover:border-brand-gold/30">
-              <div className="w-full h-56 sm:h-64 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300">
-                <BrandIcon name="playground-safety-floor" size={240} className="drop-shadow-xl select-none" />
-              </div>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-brand-gold/15 flex items-center justify-center shrink-0 border border-brand-gold/30">
-                  <ParquesLinearIcon size={28} className="text-brand-gold" />
-                </div>
-                <h3 className="text-xl font-black text-brand-dark group-hover:text-brand-gold transition-colors">Norma EN-1177 (Parques)</h3>
-              </div>
-              <p className="text-gray-600 text-sm leading-relaxed text-center">
-                Nuestros pisos de caucho EPDM continuo superan las pruebas de absorción de impacto crítico (HIC), protegiendo la integridad de los niños.
-              </p>
-            </div>
-            
-            <div className="flex flex-col items-center p-8 rounded-2xl border border-gray-100 shadow-sm bg-white hover:shadow-xl transition-all duration-300 group hover:border-brand-green/30">
-              <div className="w-full h-56 sm:h-64 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300">
-                <BrandIcon name="landscaping-fibers" size={240} className="drop-shadow-xl select-none" />
-              </div>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-brand-green/10 flex items-center justify-center shrink-0 border border-brand-green/20">
-                  <PaisajismoLinearIcon size={28} className="text-brand-green" />
-                </div>
-                <h3 className="text-xl font-black text-brand-dark group-hover:text-brand-green transition-colors">Protección UV Avanzada</h3>
-              </div>
-              <p className="text-gray-600 text-sm leading-relaxed text-center">
-                Fibras de última generación con tratamiento contra la degradación solar. Aseguramos color verde intenso hasta por 8 años a la intemperie.
-              </p>
-            </div>
-          </div>
+      <Office />
+
+      <TurfSection />
+
+      <section className={s.word}>
+        <blockquote><Words>“Yo siempre quedo bien.”</Words></blockquote>
+        <div className={s.wordBy}>
+          <p>Hermes López, después de más de 1.500 proyectos y 1.200 canchas</p>
+          <Voice src="quedo-bien" topic="su trayectoria">
+            Y yo siempre quedo bien. Yo doy más de 1.500 proyectos, nunca he quedado mal.
+          </Voice>
         </div>
+        <div className={s.wordImage}>
+          <Image
+            src="/images/futbol/806ebee3-c75b-4dcf-8e3b-eae1d864d211.jpg"
+            alt="Vista aérea de una cancha de fútbol en grama sintética dentro de un barrio"
+            fill
+            sizes="100vw"
+          />
+        </div>
+          <dl>
+            <div>
+              <dt>Primero la base</dt>
+              <dd>Te asesoramos desde el comienzo. No instalamos una cancha sin aprobar antes su base.</dd>
+            </div>
+            <div>
+              <dt>Lo que empezamos, lo terminamos</dt>
+              <dd>
+                <Voice src="cumplimos" topic="cumplirle al cliente">
+                  Yo he perdido plata en negocios y, a pesar de eso, le cumplimos al cliente.
+                </Voice>
+              </dd>
+            </div>
+            <div>
+              <dt>Como la grama natural</dt>
+              <dd>Esa es la meta en cada cancha: que el jugador esté cómodo y no sienta la diferencia.</dd>
+            </div>
+          </dl>
       </section>
 
-      {/* Simulator / Contact */}
-      <section className="py-24 bg-gray-50 px-6">
-        <div className="max-w-4xl mx-auto text-center mb-12">
-          <h2 className="text-4xl font-black text-brand-dark mb-4">¿Listo para construir con los mejores?</h2>
-          <p className="text-gray-600 text-lg">Cotiza tu proyecto y recibe atención prioritaria de nuestros ingenieros.</p>
-        </div>
+      <section className={s.quote}>
+        <h2><Words>Cuéntanos qué quieres construir</Words></h2>
+        <p>Cancha nueva, zona infantil, terraza o el mantenimiento de una grama que ya tienes.</p>
         <QuoteSimulator />
       </section>
     </div>

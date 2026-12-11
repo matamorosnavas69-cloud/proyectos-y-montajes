@@ -1,0 +1,710 @@
+/* La escala de espaciado de Tailwind está redefinida en este proyecto, así que
+   la composición de esta página vive completa en este módulo. */
+.page {
+  --ink: #032b2a;
+  --soft: #4b6462;
+  --green: #0d5c54;
+  --gutter: clamp(20px, 6vw, 104px);
+  --gap: clamp(96px, 16vh, 176px);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* El cotizador es un componente compartido: conserva su propia tipografía. */
+.page :is(h1, h2, h3, blockquote):where(:not(.quote > div *, .quote > section *)) {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 450;
+  text-wrap: balance;
+}
+
+.page p {
+  text-wrap: pretty;
+}
+
+.story > h2,
+.officeIntro h2,
+.quote > h2 {
+  font-size: clamp(2.3rem, 4.4vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+/* Palabras de los titulares (Words.tsx): cada una sube desde su propia línea. */
+.w {
+  display: inline-block;
+  margin: -0.14em -0.06em -0.24em;
+  padding: 0.14em 0.06em 0.24em;
+  overflow: clip;
+}
+
+.w > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .openingTitle .w > span {
+    animation: wordUp 1.1s cubic-bezier(0.2, 0.75, 0.15, 1) calc(0.15s + var(--i) * 0.11s) both;
+  }
+
+  .openingTitle p {
+    animation: rise 1s cubic-bezier(0.2, 0.6, 0.2, 1) 0.65s both;
+  }
+}
+
+@keyframes wordUp {
+  from {
+    transform: translateY(125%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes inkIn {
+  from {
+    color: #c9d6d2;
+  }
+}
+
+/* Los demás textos entran con el scroll, cada bloque a su turno. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .aboutText,
+    .uses li,
+    .chapter > div > *,
+    .officeIntro p,
+    .word > :not(blockquote, dl),
+    .word dl > div,
+    .quote > p {
+      animation: rise cubic-bezier(0.2, 0.6, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: cover 0% cover min(26%, 300px);
+    }
+
+    .statement,
+    .story > h2,
+    .officeIntro h2,
+    .word blockquote,
+    .quote > h2 {
+      view-timeline: --titular block;
+    }
+
+    .story > h2 .w > span,
+    .officeIntro h2 .w > span,
+    .word blockquote .w > span,
+    .quote > h2 .w > span {
+      animation: wordUp cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-timeline: --titular;
+      animation-range: cover calc(5% + var(--i) * 2.2%) cover calc(22% + var(--i) * 2.2%);
+    }
+
+    /* La frase principal se va entintando a medida que se lee. */
+    .statement .w > span {
+      animation: inkIn linear both;
+      animation-timeline: --titular;
+      animation-range: cover calc(16% + var(--i) * 1.7%) cover calc(22% + var(--i) * 1.7%);
+    }
+  }
+}
+
+/* ── 1. Apertura ─────────────────────────────────── */
+.opening {
+  --move: 0;
+  --far-scale: 0.7;
+  --title: 1;
+  --paper: 0;
+  --ink-layer: 1;
+  --note: 0;
+  height: 260vh;
+  margin-top: -80px; /* pasa por debajo del header sticky */
+}
+
+.openingStage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Cerca: la figura llena el cuadro. Lejos: se ve la página entera. */
+.plate {
+  --near-h: 106svh;
+  --far-h: min(76svh, 43vw);
+  --near-x: 2vw;
+  --near-y: -1svh;
+  --far-x: 6vw;
+  --far-y: calc((100svh - var(--far-h)) / 2 + 34px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: var(--near-h);
+  aspect-ratio: 2114 / 1615;
+  transform-origin: 0 0;
+  transform:
+    translate(
+      calc(var(--near-x) + (var(--far-x) - var(--near-x)) * var(--move)),
+      calc(var(--near-y) + (var(--far-y) - var(--near-y)) * var(--move))
+    )
+    scale(calc(1 - (1 - var(--far-scale)) * var(--move)));
+}
+
+.paper {
+  opacity: var(--paper);
+}
+
+.cutout {
+  opacity: var(--ink-layer);
+}
+
+.openingTitle {
+  position: absolute;
+  left: 46vw;
+  right: var(--gutter);
+  bottom: 14svh;
+  opacity: var(--title);
+  transform: translateY(calc((1 - var(--title)) * -24px));
+}
+
+.openingTitle h1 {
+  font-size: clamp(3.2rem, min(7.6vw, 15svh), 7.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+.openingTitle p {
+  max-width: 28em;
+  margin-top: 24px;
+  color: var(--soft);
+  font-size: 1.125rem;
+}
+
+.openingNote {
+  position: absolute;
+  left: 67vw;
+  right: var(--gutter);
+  top: 52%;
+  transform: translateY(-50%);
+}
+
+/* Un solo avance (--note, --caption) reparte la entrada entre los renglones. */
+.openingNote > *,
+.officeCaption > * {
+  --at: clamp(0, var(--seen) * 1.7 - var(--turn, 0) * 0.35, 1);
+  opacity: var(--at);
+  transform: translateY(calc((1 - var(--at)) * 28px));
+}
+
+.openingNote > * {
+  --seen: var(--note);
+}
+
+.officeCaption > * {
+  --seen: var(--caption);
+}
+
+.openingNote > :nth-child(2),
+.officeCaption > :nth-child(2) {
+  --turn: 1;
+}
+
+.openingNote > :nth-child(3) {
+  --turn: 2;
+}
+
+.openingNote p {
+  color: var(--soft);
+}
+
+.openingNote .noteLead {
+  margin-bottom: 18px;
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.openingNote .source {
+  margin-top: 18px;
+  font-size: 0.9375rem;
+}
+
+/* ── 2. Qué es ───────────────────────────────────── */
+.about {
+  padding: var(--gap) var(--gutter) 0;
+}
+
+.statement {
+  max-width: 22em;
+  font-size: clamp(2rem, 3.9vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.aboutText {
+  max-width: 36em;
+  margin-top: 32px;
+  color: var(--soft);
+  font-size: 1.1875rem;
+}
+
+.uses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 40px);
+  margin-top: clamp(56px, 9vh, 96px);
+}
+
+.uses a {
+  display: block;
+  color: var(--soft);
+}
+
+.uses a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 6px;
+}
+
+.useImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.useImage img {
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.uses a:hover img {
+  transform: scale(1.035);
+}
+
+.uses strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 450;
+  line-height: 1.25;
+}
+
+/* ── 3. Historia ─────────────────────────────────── */
+.story {
+  padding: calc(var(--gap) * 1.2) var(--gutter) 0;
+}
+
+.story > h2 {
+  max-width: 13em;
+  margin-bottom: clamp(56px, 10vh, 104px);
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 16px clamp(24px, 5vw, 80px);
+  padding-bottom: clamp(72px, 13vh, 136px);
+}
+
+.chapter:last-child {
+  padding-bottom: 0;
+}
+
+/* El año acompaña la lectura mientras pasa su capítulo. */
+.chapter h3 {
+  position: sticky;
+  top: 116px;
+  align-self: start;
+  color: var(--green);
+  font-size: clamp(3rem, 5.6vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.chapter p {
+  max-width: 36em;
+  color: var(--soft);
+}
+
+.chapter .lead {
+  margin-bottom: 16px;
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.chapter blockquote {
+  margin-top: 24px;
+  font-size: clamp(1.3rem, 1.6vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.padel {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin-top: 40px;
+  overflow: hidden;
+}
+
+.padel img {
+  object-fit: cover;
+}
+
+/* ── 4. Oficina ──────────────────────────────────── */
+.officeIntro {
+  padding: calc(var(--gap) * 1.2) var(--gutter) clamp(40px, 7vh, 72px);
+}
+
+.officeIntro p {
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 1.1875rem;
+}
+
+.office {
+  height: 320vh;
+}
+
+.officeStage {
+  --dim: 0;
+  --caption: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.room,
+.photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.room {
+  width: 1280px;
+  height: 720px;
+}
+
+.photo {
+  width: 720px;
+  height: 1280px;
+  opacity: 0;
+}
+
+.room img,
+.photo img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.officeDim {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: var(--dim);
+}
+
+.officeCaption {
+  position: absolute;
+  left: 54vw;
+  right: var(--gutter);
+  top: 54%;
+  transform: translateY(-50%);
+}
+
+.officeCaption blockquote {
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.officeCaption p {
+  max-width: 30em;
+  margin-top: 20px;
+  color: var(--soft);
+}
+
+/* ── 6. Palabra ──────────────────────────────────── */
+.word {
+  padding: var(--gap) var(--gutter) calc(var(--gap) * 1.1);
+}
+
+.word blockquote {
+  font-size: clamp(2.8rem, 7vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.wordBy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.5rem;
+  margin-top: 24px;
+  color: var(--soft);
+  font-size: 1.1875rem;
+}
+
+.wordBy > span {
+  font-size: 1.0625rem;
+}
+
+.wordImage {
+  position: relative;
+  height: min(72vh, 46vw);
+  margin-top: clamp(48px, 8vh, 88px);
+  overflow: hidden;
+}
+
+.wordImage img {
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.word dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px clamp(28px, 4vw, 64px);
+  margin-top: clamp(40px, 7vh, 72px);
+}
+
+.word dt {
+  margin-bottom: 10px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.625rem;
+  line-height: 1.2;
+}
+
+.word dd {
+  max-width: 28em;
+  color: var(--soft);
+}
+
+/* ── 7. Cotización ───────────────────────────────── */
+.quote {
+  padding: var(--gap) clamp(16px, 4vw, 40px);
+  background: #f2f7f4;
+}
+
+.quote > h2 {
+  text-align: center;
+}
+
+.quote > p {
+  max-width: 34em;
+  margin: 16px auto 48px;
+  color: var(--soft);
+  text-align: center;
+}
+
+/* ── Celular y tableta ───────────────────────────── */
+@media (max-width: 899px) {
+  .opening {
+    height: 230vh;
+  }
+
+  .plate {
+    --near-h: 84svh;
+    --far-h: calc(92vw / 1.309);
+    --near-x: -2vw;
+    --near-y: -3svh;
+    --far-x: 4vw;
+    --far-y: 112px;
+  }
+
+  .openingStage::after {
+    content: "";
+    position: absolute;
+    inset: 34% 0 0;
+    background: linear-gradient(rgba(255, 255, 255, 0), #fff 44%);
+    opacity: var(--title);
+  }
+
+  .openingTitle {
+    z-index: 1;
+    left: var(--gutter);
+    bottom: 9svh;
+  }
+
+  .openingTitle h1 {
+    font-size: clamp(3rem, 16vw, 6.5rem);
+  }
+
+  .openingTitle p {
+    margin-top: 16px;
+    padding-right: 40px;
+    font-size: 1.0625rem;
+  }
+
+  .openingNote {
+    left: var(--gutter);
+    top: calc(112px + 92vw / 1.309 + 36px);
+    transform: none;
+  }
+
+  .uses {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .useImage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter h3 {
+    position: static;
+  }
+
+  .office {
+    height: 280vh;
+  }
+
+  .officeCaption {
+    left: var(--gutter);
+    top: calc(96px + min(56svh, 150vw) + 24px);
+    transform: none;
+  }
+
+  .officeCaption blockquote {
+    font-size: clamp(1.75rem, 7.4vw, 2.75rem);
+  }
+
+  .officeCaption p {
+    margin-top: 12px;
+    padding-right: 48px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .wordImage {
+    height: 68vw;
+  }
+
+  .word dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Celulares de pantalla corta */
+@media (max-width: 899px) and (max-height: 740px) {
+  .plate {
+    --far-y: 92px;
+  }
+
+  .openingNote {
+    top: calc(92px + 92vw / 1.309 + 24px);
+  }
+
+  .openingNote p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .openingNote .noteLead {
+    margin-bottom: 10px;
+    font-size: 1.7rem;
+  }
+
+  .openingNote .source {
+    margin-top: 10px;
+  }
+}
+
+/* ── Sin movimiento o celular acostado: misma historia, en composición fija.
+      La media query debe coincidir con la de useScene.ts ── */
+@media (prefers-reduced-motion: reduce), (max-height: 500px) {
+  .opening,
+  .openingStage,
+  .office,
+  .officeStage {
+    height: auto;
+  }
+
+  .openingStage {
+    position: relative;
+    padding: 112px var(--gutter) 0;
+  }
+
+  .openingStage::after,
+  .cutout,
+  .officeDim {
+    display: none;
+  }
+
+  .plate {
+    position: relative;
+    width: min(100%, 900px);
+    height: auto;
+    transform: none;
+  }
+
+  .paper {
+    opacity: 1;
+  }
+
+  .openingTitle,
+  .openingNote {
+    position: static;
+    margin-top: 40px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .openingNote {
+    max-width: 36em;
+  }
+
+  .officeStage {
+    position: static;
+  }
+
+  .room,
+  .photo,
+  .officeCaption {
+    position: static;
+    opacity: 1;
+    transform: none;
+  }
+
+  .room {
+    width: 100%;
+    height: auto;
+  }
+
+  .photo {
+    width: min(480px, 100%);
+    height: auto;
+    margin: 64px auto 0;
+  }
+
+  .officeCaption {
+    padding: 32px var(--gutter) 0;
+  }
+
+  .openingNote > *,
+  .officeCaption > * {
+    opacity: 1;
+    transform: none;
+  }
+}
