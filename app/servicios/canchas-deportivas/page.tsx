@@ -277,7 +277,7 @@ export default async function CanchasDeportivasPage() {
         service="canchas"
         customEyebrow="Archivo Técnico de Canchas"
         customTitle="Obras que elevan la experiencia de competir."
-        customDescription="Explore más de 180 canchas sintéticas, pistas de pádel panorámicas, greens de golf y cerramientos perimetrales ejecutados por nuestro equipo técnico en toda Colombia."
+        customDescription="Explore una muestra de las más de 1.200 canchas que hemos instalado en Colombia, junto con pistas de pádel panorámicas, greens de golf y cerramientos perimetrales."
       />
 
       {/* Embedded Lead Capture */}

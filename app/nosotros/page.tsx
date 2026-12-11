@@ -6,6 +6,7 @@ import QuoteSimulator from "@/app/components/QuoteSimulator";
 import Opening from "./Opening";
 import Office from "./Office";
 import TurfSection from "./TurfSection";
+import Questions from "./Questions";
 import Voice from "./Voice";
 import Words from "./Words";
 import s from "./nosotros.module.css";
@@ -149,6 +150,8 @@ export default function NosotrosPage() {
       <Office />
 
       <TurfSection />
+
+      <Questions />
 
       <section className={s.word}>
         <blockquote><Words>“Yo siempre quedo bien.”</Words></blockquote>

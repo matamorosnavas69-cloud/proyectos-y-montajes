@@ -22,7 +22,14 @@ export default function Voice({
 
   useEffect(() => {
     const audio = audioRef.current;
+    // Dentro de una pregunta plegable, cerrar la respuesta también calla el audio.
+    const details = audio?.closest("details");
+    const silence = () => {
+      if (!details?.open) audio?.pause();
+    };
+    details?.addEventListener("toggle", silence);
     return () => {
+      details?.removeEventListener("toggle", silence);
       if (active?.audio === audio) active = undefined;
       audio?.pause();
       cancelAnimationFrame(frame.current);

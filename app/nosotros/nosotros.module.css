@@ -25,6 +25,7 @@
 
 .story > h2,
 .officeIntro h2,
+.questions > h2,
 .quote > h2 {
   font-size: clamp(2.3rem, 4.4vw, 4.25rem);
   line-height: 1.04;
@@ -79,6 +80,7 @@
     .uses li,
     .chapter > div > *,
     .officeIntro p,
+    .questions details,
     .word > :not(blockquote, dl),
     .word dl > div,
     .quote > p {
@@ -90,6 +92,7 @@
     .statement,
     .story > h2,
     .officeIntro h2,
+    .questions > h2,
     .word blockquote,
     .quote > h2 {
       view-timeline: --titular block;
@@ -97,6 +100,7 @@
 
     .story > h2 .w > span,
     .officeIntro h2 .w > span,
+    .questions > h2 .w > span,
     .word blockquote .w > span,
     .quote > h2 .w > span {
       animation: wordUp cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -441,7 +445,113 @@
   color: var(--soft);
 }
 
-/* ── 6. Palabra ──────────────────────────────────── */
+/* ── 6. Preguntas de la entrevista ───────────────── */
+.questions {
+  padding: var(--gap) var(--gutter) 0;
+}
+
+.questions > h2 {
+  max-width: 11em;
+  margin-bottom: clamp(40px, 7vh, 72px);
+}
+
+.questions details {
+  border-top: 1px solid #d9e4e0;
+  interpolate-size: allow-keywords;
+}
+
+.questions details:last-child {
+  border-bottom: 1px solid #d9e4e0;
+}
+
+.questions details::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+}
+
+.questions details[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .questions details::details-content {
+    transition:
+      height 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.4s ease,
+      content-visibility 0.55s allow-discrete;
+  }
+
+  .questions summary h3,
+  .questions summary::after {
+    transition: color 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 3.2vh, 32px) 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.questions summary h3 {
+  font-size: clamp(1.6rem, 3.3vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.questions summary:hover h3,
+.questions [open] summary h3 {
+  color: var(--green);
+}
+
+/* Un más fino que gira hasta volverse una equis al abrir. */
+.questions summary::after {
+  content: "";
+  flex: 0 0 22px;
+  height: 22px;
+  background:
+    linear-gradient(var(--green), var(--green)) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--green), var(--green)) center / 1.5px 100% no-repeat;
+}
+
+.questions [open] summary::after {
+  transform: rotate(45deg);
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 20px clamp(24px, 5vw, 80px);
+  padding: 4px 0 clamp(32px, 5vh, 52px);
+}
+
+.answer p {
+  max-width: 30em;
+  color: var(--soft);
+}
+
+.answer > :last-child {
+  max-width: 34rem;
+  margin-top: 0;
+  font-size: clamp(1.3rem, 1.7vw, 1.6rem);
+}
+
+/* ── 7. Palabra ──────────────────────────────────── */
 .word {
   padding: var(--gap) var(--gutter) calc(var(--gap) * 1.1);
 }
@@ -497,7 +607,7 @@
   color: var(--soft);
 }
 
-/* ── 7. Cotización ───────────────────────────────── */
+/* ── 8. Cotización ───────────────────────────────── */
 .quote {
   padding: var(--gap) clamp(16px, 4vw, 40px);
   background: #f2f7f4;
@@ -595,6 +705,10 @@
     padding-right: 48px;
     font-size: 1rem;
     line-height: 1.5;
+  }
+
+  .answer {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .wordImage {
