@@ -91,6 +91,7 @@ export default function Voice({
       <button
         className={styles.button}
         type="button"
+        data-playing={playing}
         aria-label={`${playing ? "Pausar a" : "Escuchar a"} don Hermes — ${topic}`}
         aria-describedby={transcriptId}
         onClick={toggle}

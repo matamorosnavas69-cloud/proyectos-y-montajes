@@ -14,7 +14,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   min-block-size: 44px;
   min-inline-size: 44px;
   max-inline-size: 100%;
@@ -31,13 +31,72 @@
 }
 
 .icon {
+  position: relative;
   display: grid;
   flex: 0 0 30px;
   place-items: center;
   block-size: 30px;
   border: 1px solid #0d5c54;
   border-radius: 50%;
-  color: #0d5c54;
+  background: #0d5c54;
+  color: #fff;
+}
+
+.icon::before,
+.icon::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: #0d5c54;
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.icon svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* Latido: avisa que se puede escuchar. Se calla mientras suena. */
+@media (prefers-reduced-motion: no-preference) {
+  .button[data-playing="false"] .icon {
+    animation: beat 2.4s ease-in-out infinite;
+  }
+
+  .button[data-playing="false"] .icon::before,
+  .button[data-playing="false"] .icon::after {
+    animation: wave 2.4s ease-out infinite;
+  }
+
+  .button[data-playing="false"] .icon::after {
+    animation-delay: 0.35s;
+  }
+}
+
+@keyframes beat {
+  0%,
+  30%,
+  100% {
+    transform: scale(1);
+  }
+
+  12% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes wave {
+  0% {
+    opacity: 0.38;
+    transform: scale(1);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
 }
 
 .label {

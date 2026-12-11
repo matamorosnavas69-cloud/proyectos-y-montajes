@@ -467,6 +467,7 @@
 .questions details::details-content {
   height: 0;
   overflow: clip;
+  overflow-clip-margin: 16px; /* deja ver el latido del botón de voz */
   opacity: 0;
 }
 
