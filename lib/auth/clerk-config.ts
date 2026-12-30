@@ -11,9 +11,6 @@ import { createClerkClient } from '@clerk/backend';
 export const FALLBACK_CLERK_PUBLISHABLE_KEY =
   'pk_test_ZnVuLWhhbXN0ZXItNjgyNi5jbGVyay5hY2NvdW50cy5kZXYk';
 
-export const FALLBACK_CLERK_SECRET_KEY =
-  'sk_test_pb4njpJND98u1kiCC6VphnbrZRjGNG8VsHo7vCRXyl';
-
 /**
  * Validates that a string is a valid ASCII ByteString (codes 0-127),
  * free of ellipsis (\u2026), and meets minimum length for Clerk credentials.
@@ -41,14 +38,11 @@ export function getCleanClerkSecretKey(): string {
   if (isValidClerkKey(env)) {
     return env!.trim();
   }
-  return FALLBACK_CLERK_SECRET_KEY;
+  throw new Error('CLERK_SECRET_KEY no está configurada o no es válida.');
 }
 
 // Global runtime sanitization to prevent internal @clerk/nextjs calls from failing on Node/Edge fetch headers
 if (typeof process !== 'undefined' && process.env) {
-  if (!isValidClerkKey(process.env.CLERK_SECRET_KEY)) {
-    process.env.CLERK_SECRET_KEY = FALLBACK_CLERK_SECRET_KEY;
-  }
   if (!isValidClerkKey(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)) {
     process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY = FALLBACK_CLERK_PUBLISHABLE_KEY;
   }

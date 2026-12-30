@@ -1,6 +1,5 @@
 import './clerk-config';
 import { auth, currentUser } from '@clerk/nextjs/server';
-import { cookies } from 'next/headers';
 import { SUPER_ADMIN_EMAILS, UserRole } from './constants';
 import { isPresentationMode } from './presentation';
 export { SUPER_ADMIN_EMAILS, type UserRole };
@@ -25,18 +24,8 @@ export function checkIsAdmin(role?: string | null, email?: string | null): boole
  * Resolves current user authentication and role state on server
  */
 export async function getCurrentUserRole() {
-  // 1. Team Preview & Presentation Mode Check
-  let isTeamPreview = isPresentationMode;
-  try {
-    const cookieStore = await cookies();
-    if (cookieStore.get('pm_team_preview')?.value === 'true') {
-      isTeamPreview = true;
-    }
-  } catch {
-    // cookies() unavailable in certain static passes
-  }
-
-  if (isTeamPreview) {
+  // 1. Presentation mode (local development only)
+  if (isPresentationMode) {
     return {
       userId: 'preview_super_admin',
       role: 'SUPER_ADMIN' as UserRole,
@@ -106,7 +95,7 @@ export async function getCurrentUserRole() {
       role?.toUpperCase() === 'SUPER_ADMIN'
   );
 
-  const isAdmin = isPresentationMode || isSuperAdmin || role?.toUpperCase() === 'ADMIN';
+  const isAdmin = isSuperAdmin || role?.toUpperCase() === 'ADMIN';
 
   return {
     userId,

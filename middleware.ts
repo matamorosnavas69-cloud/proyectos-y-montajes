@@ -1,5 +1,5 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
 import { isPresentationMode } from './lib/auth/presentation';
 import { getCleanClerkPublishableKey, getCleanClerkSecretKey } from './lib/auth/clerk-config';
 
@@ -20,22 +20,6 @@ const clerkHandler = clerkMiddleware(
 
       // Protect admin routes with RBAC
       if (isAdminRoute(req)) {
-        const previewParam = req.nextUrl.searchParams.get('preview');
-        const hasPreviewCookie = req.cookies.get('pm_team_preview')?.value === 'true';
-        const isTeamPreview = isPresentationMode || hasPreviewCookie || previewParam === 'pm2026';
-
-        if (isTeamPreview) {
-          const response = NextResponse.next();
-          if (previewParam === 'pm2026' || !hasPreviewCookie) {
-            response.cookies.set('pm_team_preview', 'true', {
-              path: '/',
-              maxAge: 60 * 60 * 24 * 7, // 7 days
-              sameSite: 'lax',
-            });
-          }
-          return response;
-        }
-
         let userId: string | null = null;
         let sessionClaims: Record<string, unknown> = {};
 
@@ -84,7 +68,7 @@ const clerkHandler = clerkMiddleware(
           (email && SUPER_ADMIN_EMAILS.includes(email)) ||
           role.toUpperCase() === 'SUPER_ADMIN'
         );
-        const isAdmin = isPresentationMode || isSuperAdmin || role.toUpperCase() === 'ADMIN';
+        const isAdmin = isSuperAdmin || role.toUpperCase() === 'ADMIN';
 
         // 3. User authenticated but without administrative role -> Guidance & Onboarding Screen
         if (!isAdmin) {
@@ -188,22 +172,6 @@ const clerkHandler = clerkMiddleware(
                 background: #e6c65b;
                 transform: translateY(-1px);
               }
-              .btn-secondary {
-                display: block;
-                padding: 12px 24px;
-                background: rgba(255, 255, 255, 0.05);
-                color: #d1d5db;
-                border: 1px solid rgba(255, 255, 255, 0.12);
-                font-weight: 700;
-                font-size: 13px;
-                text-decoration: none;
-                border-radius: 10px;
-                transition: all 0.2s ease;
-              }
-              .btn-secondary:hover {
-                background: rgba(255, 255, 255, 0.1);
-                color: #ffffff;
-              }
               .footer-link {
                 margin-top: 20px;
                 display: inline-block;
@@ -224,8 +192,7 @@ const clerkHandler = clerkMiddleware(
               ${email ? `<div class="email-pill">${email}</div>` : ''}
               <p>Su usuario ha sido autenticado con éxito. Para acceder al panel operativo, el Super Administrador debe asignarle un rol (Comercial, Gestor de Proyectos o Administrador) desde la consola de Gobierno de Accesos.</p>
               <div class="actions">
-                <a href="/admin?preview=pm2026" class="btn-primary">Entrar en Modo Presentación (Demo) &rarr;</a>
-                <a href="/sign-in" class="btn-secondary">Iniciar con otra cuenta</a>
+                <a href="/sign-in" class="btn-primary">Iniciar con otra cuenta</a>
               </div>
               <a href="/" class="footer-link">&larr; Volver al sitio web principal</a>
             </div>
@@ -237,37 +204,28 @@ const clerkHandler = clerkMiddleware(
   }
   return NextResponse.next();
 } catch (globalErr) {
-  console.error('[Middleware] Global error:', globalErr);
-  return NextResponse.next();
+  // Fail closed: the wrapper below answers 401 / redirects to sign-in
+  throw globalErr;
 }
 },
-{
+// Resolved per request so a missing secret key throws inside the safety wrapper
+() => ({
   publishableKey: getCleanClerkPublishableKey(),
   secretKey: getCleanClerkSecretKey(),
-});
+}));
 
 /**
  * Resilient Next.js Middleware Wrapper
  * Completely prevents 500 MIDDLEWARE_INVOCATION_FAILED by catching any internal Clerk handshake failures.
  */
-export default async function middleware(req: any, event: any) {
+export default async function middleware(req: NextRequest, event: NextFetchEvent) {
+  // Local development only (see lib/auth/presentation.ts)
+  if (isPresentationMode) return NextResponse.next();
+
   try {
     return await clerkHandler(req, event);
   } catch (err) {
     console.error('[Middleware Safety Wrapper] Rescued from Clerk middleware invocation error:', err);
-
-    // If presentation / team preview is requested, honor it safely
-    const previewParam = req.nextUrl?.searchParams?.get('preview');
-    const hasPreviewCookie = req.cookies?.get('pm_team_preview')?.value === 'true';
-    if (previewParam === 'pm2026' || hasPreviewCookie || isPresentationMode) {
-      const res = NextResponse.next();
-      res.cookies.set('pm_team_preview', 'true', {
-        path: '/',
-        maxAge: 60 * 60 * 24 * 7,
-        sameSite: 'lax',
-      });
-      return res;
-    }
 
     // For API calls, return 401 instead of crashing edge runtime
     if (req.nextUrl?.pathname?.startsWith('/api/admin')) {
