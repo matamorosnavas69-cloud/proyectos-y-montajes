@@ -1,26 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { useUser } from '@clerk/nextjs';
 import { SUPER_ADMIN_EMAILS, UserRole } from './constants';
 import { isPresentationMode } from './presentation';
 
 export function useRBAC() {
   const { isLoaded, isSignedIn, user } = useUser();
-  const [hasPreviewCookie, setHasPreviewCookie] = useState(false);
 
-  useEffect(() => {
-    if (typeof document !== 'undefined') {
-      const isPreview =
-        document.cookie.includes('pm_team_preview=true') ||
-        window.location.search.includes('preview=pm2026');
-      if (isPreview) {
-        setHasPreviewCookie(true);
-      }
-    }
-  }, []);
-
-  const isDemoActive = isPresentationMode || hasPreviewCookie;
+  const isDemoActive = isPresentationMode;
 
   const email = user?.primaryEmailAddress?.emailAddress?.toLowerCase().trim() || (isDemoActive ? 'sebastian.garciacasanova@gmail.com' : undefined);
   const allEmails = (user?.emailAddresses || []).map((e) => e.emailAddress.toLowerCase().trim());
